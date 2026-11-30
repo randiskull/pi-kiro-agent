@@ -210,6 +210,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both were fixed once in #55, which merged into a branch that had already merged to `main`, so the
   fix never shipped.
 
+### Added
+
+- Documented `PI_KIRO_MCP_STARTUP_TIMEOUT_MS` in the README `## Environment` table (Nov 2026
+  security audit). The env var has been in `acp-transport.ts` since the ACP transport shipped and
+  is used by tests to exercise the startup-timeout path without a 30 s wall, but was absent from
+  the table that otherwise lists every `PI_KIRO_*` var. Default is `30000` ms (30 s).
+
 ## 0.4.0 - 2026-10-17
 
 ### Added
