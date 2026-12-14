@@ -124,7 +124,7 @@ export function cleanBody(raw: string): { body: string; credits: number | undefi
 /** Split the cleaned body into (working, final) via the sentinel protocol. */
 export function extractFinal(body: string): { working: string; final: string } {
 	const open = body.indexOf(FINAL_OPEN);
-	const close = body.lastIndexOf(FINAL_CLOSE);
+	const close = body.indexOf(FINAL_CLOSE, open + FINAL_OPEN.length);
 	if (open !== -1 && close > open) {
 		const final = body.slice(open + FINAL_OPEN.length, close).trim();
 		const working = `${body.slice(0, open)}${body.slice(close + FINAL_CLOSE.length)}`.trim();

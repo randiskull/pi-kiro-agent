@@ -98,6 +98,18 @@ describe("output parsing", () => {
 		expect(extractFinal("no markers here")).toEqual({ working: "", final: "no markers here" });
 	});
 
+	it("extracts only the FIRST complete sentinel block when multiple are present", () => {
+		// Bug: lastIndexOf(FINAL_CLOSE) would span from the first open to the LAST close,
+		// producing final = 'FIRST</pi_final> extra <pi_final>SECOND' instead of 'FIRST'.
+		const body = `working ${FINAL_OPEN}FIRST${FINAL_CLOSE} extra ${FINAL_OPEN}SECOND${FINAL_CLOSE}`;
+		const result = extractFinal(body);
+		expect(result.final).toBe("FIRST");
+		// The remainder (text outside the first block) becomes the working notes.
+		expect(result.working).toContain("working");
+		expect(result.working).toContain("extra");
+		expect(result.working).toContain(`${FINAL_OPEN}SECOND${FINAL_CLOSE}`);
+	});
+
 	it("maps Pi thinking levels to kiro effort", () => {
 		expect(mapEffort("minimal")).toBe("low");
 		expect(mapEffort("medium")).toBe("medium");
