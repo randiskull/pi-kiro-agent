@@ -162,6 +162,7 @@ fails quietly — see the transport section of the
 | `PI_KIRO_CHAT_TIMEOUT_MS` | `2700000` (45 min) | Hard turn ceiling for the chat transport; child killed if exceeded |
 | `PI_KIRO_TURN_TIMEOUT_MS` | `2700000` (45 min) | Hard turn ceiling for the ACP transport pending requests |
 | `PI_KIRO_IDLE_TIMEOUT_MS` | `600000` (10 min) | Idle timeout before killing the persistent ACP child |
+| `PI_KIRO_MAX_CHILDREN` | `32` | **ACP transport only.** Maximum number of live kiro-cli child processes across all sessions. When the limit is reached, the least-recently-used idle child is evicted to make room; if all children are busy, the new request fails with an error that tells you to raise this value. Set in tandem with `ulimit -n` for high fan-out usage — the ACP parent holds several file descriptors per child. |
 | `PI_KIRO_ROUTER` | `on` | Set `off` to not register the `kiro/router` virtual model |
 | `PI_KIRO_ROUTER_FALLBACK` | `amazon-bedrock,anthropic,openai-codex` | Providers `kiro/router` falls back to, in order, when kiro fails |
 | `PI_KIRO_ROUTER_COOLDOWN_MS` | `900000` (15 min) | How long `kiro/router` stays on a fallback before trying kiro again |
