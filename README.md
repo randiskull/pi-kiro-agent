@@ -96,6 +96,7 @@ entirely.
 | `PI_KIRO_CHAT_TIMEOUT_MS` | `2700000` (45 min) | Hard turn ceiling for the chat transport; child killed if exceeded |
 | `PI_KIRO_TURN_TIMEOUT_MS` | `2700000` (45 min) | Hard turn ceiling for the ACP transport pending requests |
 | `PI_KIRO_IDLE_TIMEOUT_MS` | `600000` (10 min) | Idle timeout before killing the persistent ACP child |
+| `PI_KIRO_MCP_STARTUP_TIMEOUT_MS` | `30000` (30 s) | Startup gate timeout for the ACP transport: how long to wait for all MCP servers to initialize after `session/new` before failing the turn (ACP transport only) |
 
 ## Security scanning
 
