@@ -167,7 +167,7 @@ fails quietly — see the transport section of the
 | `PI_KIRO_ROUTER_FALLBACK` | `amazon-bedrock,anthropic,openai-codex` | Providers `kiro/router` falls back to, in order, when kiro fails |
 | `PI_KIRO_ROUTER_COOLDOWN_MS` | `900000` (15 min) | How long `kiro/router` stays on a fallback before trying kiro again |
 | `PI_KIRO_MCP_STARTUP_TIMEOUT_MS` | `30000` (30 s) | ACP transport: how long to wait for all MCP servers to report ready after `session/new` before failing the turn. Override for slow-starting servers or to speed up tests. |
-| `PI_KIRO_TRACE` | `(off)` | Set to an absolute file path to append one JSONL line per event (prompts sent to kiro, bridged tool calls and results, session lifecycle). **Output is sensitive: it contains the full text of every prompt.** The file and its parent directory are created 0600/0700; prefer a path outside your checkout as `scripts/secret-scan.mjs` scans only git-tracked files. |
+| `PI_KIRO_TRACE` | `(off)` | Set to a file path (ideally absolute and outside the checkout) to append one JSONL line per event (prompts sent to kiro, bridged tool calls and results, session lifecycle). Relative paths are accepted but land in the process cwd, whose parent directory may be world-readable. **Output is sensitive: it contains the full text of every prompt.** The file and its parent directory are created 0600/0700; prefer a path outside your checkout as `scripts/secret-scan.mjs` scans only git-tracked files. |
 
 ## Security scanning
 
